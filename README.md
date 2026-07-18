@@ -18,8 +18,8 @@ graph TD
         N1["Introduction"]
     end
     subgraph "Phase 2: Signal & Core Processing"
-        N2["Methods"]
-        N3["Synthetic Paper Corpus"]
+        N2["Do automated statistical tests reliably flag p-hacking in syn"]
+        N3["Can the RCS differentiate p-hacked from honest papers"]
         N4["Paper"]
     end
     subgraph "Phase 3: Validation & Performance Evaluation"
@@ -44,6 +44,8 @@ graph TD
 ## 🔍 Abstract & Research Context
 
 The reproducibility crisis in science has highlighted the prevalence of p-hacking — the practice of selectively reporting statistical tests to achieve significance. This paper presents a comprehensive automated audit framework for detecting p-hacking in corpora of published papers. Applied to a synthetic corpus of **500 papers** (37.6% p-hacked), the framework employs four complementary detection methods: p-curve analysis, the caliper test, GRIM (Granularity-Related Inconsistency of Means), and a Reproducibility Credit Score (RCS). The caliper test detects a statistically significant excess of p-values in [0.04, 0.05) (ratio = 1.432, p = 0.041). The RCS discriminates p-hacked from honest papers with an 17.6-point gap (86.7 vs 69.1 mean RCS). The file-drawer inflation factor is estimated at 1.537×, suggesting substantial unpublished null results. This framework provides journal editors and meta-analysts with an automated, scalable tool for screening submissions for suspicious statistical patterns.
+
+**Keywords:** p-hacking, reproducibility, p-curve analysis, caliper test, GRIM test, file-drawer problem, meta-science, statistical auditing
 
 ---
 
