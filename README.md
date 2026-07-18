@@ -9,26 +9,23 @@ This repository implements the research pipeline for the **Automated p-Hacking D
 
 ## 📊 Pipeline Architecture
 
-The flowchart below visualizes the code structure and processing sequence implemented in this project:
+The flowchart below visualizes the methodology, code modules, and logical execution sequence of the project:
 
 ```mermaid
 graph TD
     subgraph "Phase 1: Environment & System Setup"
-        N0["Paper (Class)"]
-        N1["Generate Corpus"]
-        N2["Phackingdetector (Class)"]
+        N0["Ingest & Parse: Automated p-Hacking Detection in Scientific Literature: A Multi-Test Statistical Audit Framework with Reproducibility Credit Scoring"]
+        N1["Introduction"]
     end
-    subgraph "Phase 2: Signal / Data Processing"
-        N3["Collect Significant Ps"]
-        N4["P Curve Test"]
-        N5["Grim Test"]
-        N6["Caliper Test"]
+    subgraph "Phase 2: Signal & Core Processing"
+        N2["Methods"]
+        N3["Synthetic Paper Corpus"]
+        N4["Paper"]
     end
-    subgraph "Phase 3: Optimization & Evaluation"
-        N7["Estimate File Drawer"]
-        N8["Score Paper"]
-        N9["Plot All"]
-        N10["Run"]
+    subgraph "Phase 3: Validation & Performance Evaluation"
+        N5["Generate Corpus"]
+        N6["Phackingdetector"]
+        N7["Collect Significant Ps"]
     end
     N0 --> N1
     N1 --> N2
@@ -37,9 +34,9 @@ graph TD
     N4 --> N5
     N5 --> N6
     N6 --> N7
-    N7 --> N8
-    N8 --> N9
-    N9 --> N10
+    N7 -->|"Optimize Parameters / Adaptive Loop"| N2
+    N1 -->|"Secondary Analysis Path"| N_branchA["Secondary Parallel Process"]
+    N_branchA --> N3
 ```
 
 ---
