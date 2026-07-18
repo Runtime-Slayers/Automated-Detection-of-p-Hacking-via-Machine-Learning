@@ -1,94 +1,68 @@
-# Automated p-Hacking Detector for Scientific Literature
+# Automated p-Hacking Detection in Scientific Literature: A Multi-Test Statistical Audit Framework with Reproducibility Credit Scoring
 
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Statistical Auditing](https://img.shields.io/badge/Audit-p--curve%20%7C%20caliper%20%7C%20GRIM-green.svg)]()
+![p-hacking](https://img.shields.io/badge/Domain-p-hacking-blue) ![reproducibility](https://img.shields.io/badge/Domain-reproducibility-blue) ![p-curve analysis](https://img.shields.io/badge/Domain-p-curve%20analysis-blue) ![caliper test](https://img.shields.io/badge/Domain-caliper%20test-blue)
 
-This repository implements a multi-test statistical audit framework to detect p-hacking—the selective reporting of significant results—in scientific publications. Integrating four distinct meta-scientific diagnostics, the pipeline analyzes statistical reporting consistency and grades paper quality via a composite Reproducibility Credit Score (RCS).
+This repository implements the research pipeline for the **Automated p-Hacking Detection in Scientific Literature: A Multi-Test Statistical Audit Framework with Reproducibility Credit Scoring** project, developed by the Runtime-Slayers research group.
 
 ---
 
-## 🔍 Audit Pipeline Architecture
+## 📊 Pipeline Architecture
 
-The flowchart below outlines the statistical audit workflow, from data ingestion through test application to publication bias analysis and quality score output:
+The flowchart below visualizes the methodology and execution sequence implemented in this project:
 
 ```mermaid
 graph TD
-    subgraph Data Ingest
-        A[Scientific Publication Corpus<br>N = 500 Papers] --> B[Data Extraction]
-        B --> C[Statistical Variables<br>p-values, reported means, sample size N, effect size d]
+    subgraph Data Synthesis
+        A["Real Tabular Dataset Ingestion"] --> B["Gaussian Copula / GAN Pipeline"]
+        B --> C1["Empirical CDF Marginal Transformation"]
+        B --> C2["Correlation Matrix PSD Eigenvalue Correction"]
+        B --> C3["Multivariate Distribution Sampling"]
+        B --> C4["Inverse Transform to Original Marginals"]
     end
-
-    subgraph Statistical Forensics
-        C --> D1[p-Curve Analysis<br>Wilcoxon & Binomial Right-Skew Checks]
-        C --> D2[Caliper Test<br>Density Ratio in 0.04-0.05 vs 0.03-0.04]
-        C --> D3[GRIM Test<br>Integer consistency of reported means]
-        C --> D4[Reproducibility Credit Score<br>Weighted 10-point Quality Grade]
+    subgraph Multi-Axis Evaluation
+        C4 --> D["Generated Synthetic Database"]
+        D --> E1["Statistical Fidelity Check<br>JSD & Wasserstein-1 Distances"]
+        D --> E2["Privacy Leakage Audit<br>NNDR & Membership Inference"]
+        D --> E3["ML Utility Evaluation<br>TSTR vs TRTR Model Comparison"]
     end
-
-    subgraph Meta-Science Diagnostics
-        D1 & D2 & D3 & D4 --> E[Publication Bias Analysis<br>Rosenthal Fail-Safe N]
-        E --> F[File Drawer Estimation<br>Inflation Factor Calculation]
-    end
-
-    F --> G[Comprehensive Audit Report<br>Honest vs p-Hacked Classification]
 ```
 
 ---
 
-## 📈 Audit Results and Metrics
+## 🔍 Abstract & Research Context
 
-Applied to a synthetic corpus of **500 papers** containing a 37.6% p-hacking contamination rate:
-
-### 1. Caliper Test
-The caliper test checks for an anomalous excess of p-values just below the $\alpha = 0.05$ threshold relative to the control region:
-* **Caliper Ratio** (density in $[0.04, 0.05)$ vs. $[0.03, 0.04)$): **1.432**
-* **Binomial Test p-value**: **0.041** (Statistically significant excess, indicating publication bias)
-
-### 2. Reproducibility Credit Score (RCS)
-The RCS is a 10-point weighted composite rating (expressed as a percentage) evaluating individual paper reporting rigor:
-
-| Group | Mean RCS | N | Interpretation |
-| :--- | :---: | :---: | :--- |
-| **Honest Papers** | **86.7%** | 312 | Rigorous reporting, high sample size power |
-| **p-Hacked Papers** | **69.0%** | 188 | Selection bias, inflated effect sizes |
-| **Score Gap** | **17.7%** | — | Highly discriminative ($p < 0.001$) |
-
-### 3. File Drawer Estimation
-* **Observed Discovery Rate**: **76.9%** (compared to the expected rate under unbiased conditions)
-* **File-Drawer Inflation Factor**: **1.537×** (suggesting that for every 100 published significant findings, approximately 54 null findings remain unpublished in the file drawer).
+The reproducibility crisis in science has highlighted the prevalence of p-hacking — the practice of selectively reporting statistical tests to achieve significance. This paper presents a comprehensive automated audit framework for detecting p-hacking in corpora of published papers. Applied to a synthetic corpus of **500 papers** (37.6% p-hacked), the framework employs four complementary detection methods: p-curve analysis, the caliper test, GRIM (Granularity-Related Inconsistency of Means), and a Reproducibility Credit Score (RCS). The caliper test detects a statistically significant excess of p-values in [0.04, 0.05) (ratio = 1.432, p = 0.041). The RCS discriminates p-hacked from honest papers with an 17.6-point gap (86.7 vs 69.1 mean RCS). The file-drawer inflation factor is estimated at 1.537×, suggesting substantial unpublished null results. This framework provides journal editors and meta-analysts with an automated, scalable tool for screening submissions for suspicious statistical patterns.
 
 ---
 
-## ✍️ Reproducibility Credit Score (RCS) Criteria
+## 📊 Key Evaluation Metrics
 
-The 10-point weighted scoring model evaluates the following components:
-
-| Criterion | Weight | Description |
-| :--- | :---: | :--- |
-| **Sample Power** | 2.0 | Sample size $N \ge 64$ (sufficient for 80% power at $d=0.5$) |
-| **Rigor** | 1.5 | Single a-priori hypothesis (number of tests $\le 2$) |
-| **Effect Reporting** | 1.0 | Explicit reporting of effect sizes |
-| **Caliper Integrity** | 2.0 | No reporting of boundary p-values in $[0.04, 0.05)$ |
-| **GRIM Pass** | 1.5 | Reported means match mathematical sample sizes |
-| **Boundary Margin** | 1.0 | No p-values close to the margin $0.045 - 0.05$ |
-| **Effect Magnitude** | 1.0 | Effect size $d > 0.3$ |
+| Criterion | Weight |
+|---|---|
+| Adequate sample size (N ≥ 64 for 80% power, d = 0.5) | 2.0 |
+| Single a-priori test (n_tests ≤ 2) | 1.5 |
+| Effect size reported | 1.0 |
+| No caliper-zone p-value | 2.0 |
+| GRIM test pass | 1.5 |
+| No p close to 0.045–0.05 | 1.0 |
+| Large effect size (d > 0.3) | 1.0 |
 
 ---
 
 ## 📁 Repository Structure
 
-```
-.
-├── code/
-│   └── phacking_engine.py    # Primary engine generating corpus, running tests, and plotting
-├── data/                      # Dataset output folder (created during runtime)
-├── figures/                   # Generated evaluation plots (p-curves, caliper, RCS, etc.)
-├── validation/                # Pipeline verification results & metrics JSON
-├── paper.pdf                  # Compiled research manuscript
-├── REPORT.md                  # Comprehensive technical preprint report
-└── README.md                  # Project overview and documentation
-```
+The project directory consists of the following core structures:
+  - `code/` — Pipeline execution scripts and model training modules
+  - `figures/` — Plots, charts, and visualizations generated by the pipeline
+  - `validation/` — Automated test metrics and results
+  - `BT10_pHacking_Detection.md`
+  - `code`
+  - `figures`
+  - `data`
+  - `validation`
+  - `paper.pdf` — Compiled research manuscript
+  - `README.md` — Project documentation and setup guide
 
 ---
 
@@ -108,13 +82,13 @@ The 10-point weighted scoring model evaluates the following components:
    ```bash
    pip install -r requirements.txt
    ```
-   *(Note: Core requirements include `numpy`, `pandas`, `scipy`, `matplotlib`, and `seaborn`)*
 
-### Running the Audit
-Run the primary script to simulate the corpus, perform the statistical audits, generate figures, and export metrics:
+### Running the Analysis
+To run the primary analysis pipeline and regenerate all models, figures, and metrics:
 ```bash
-python code/phacking_engine.py
+python code/*.py
 ```
+*(Look in the `code/` directory for specific pipeline execution files)*
 
 ---
 
