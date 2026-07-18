@@ -9,23 +9,37 @@ This repository implements the research pipeline for the **Automated p-Hacking D
 
 ## 📊 Pipeline Architecture
 
-The flowchart below visualizes the methodology and execution sequence implemented in this project:
+The flowchart below visualizes the code structure and processing sequence implemented in this project:
 
 ```mermaid
 graph TD
-    subgraph Data Synthesis
-        A["Real Tabular Dataset Ingestion"] --> B["Gaussian Copula / GAN Pipeline"]
-        B --> C1["Empirical CDF Marginal Transformation"]
-        B --> C2["Correlation Matrix PSD Eigenvalue Correction"]
-        B --> C3["Multivariate Distribution Sampling"]
-        B --> C4["Inverse Transform to Original Marginals"]
+    subgraph "Phase 1: Environment & System Setup"
+        N0["Paper (Class)"]
+        N1["Generate Corpus"]
+        N2["Phackingdetector (Class)"]
     end
-    subgraph Multi-Axis Evaluation
-        C4 --> D["Generated Synthetic Database"]
-        D --> E1["Statistical Fidelity Check<br>JSD & Wasserstein-1 Distances"]
-        D --> E2["Privacy Leakage Audit<br>NNDR & Membership Inference"]
-        D --> E3["ML Utility Evaluation<br>TSTR vs TRTR Model Comparison"]
+    subgraph "Phase 2: Signal / Data Processing"
+        N3["Collect Significant Ps"]
+        N4["P Curve Test"]
+        N5["Grim Test"]
+        N6["Caliper Test"]
     end
+    subgraph "Phase 3: Optimization & Evaluation"
+        N7["Estimate File Drawer"]
+        N8["Score Paper"]
+        N9["Plot All"]
+        N10["Run"]
+    end
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N4 --> N5
+    N5 --> N6
+    N6 --> N7
+    N7 --> N8
+    N8 --> N9
+    N9 --> N10
 ```
 
 ---
