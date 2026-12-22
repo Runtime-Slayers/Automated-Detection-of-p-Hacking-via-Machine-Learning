@@ -1,5 +1,23 @@
 # Automated p-Hacking Detection in Scientific Literature: A Multi-Test Statistical Audit Framework with Reproducibility Credit Scoring
 
+<!-- STANDARDS_BADGES_START -->
+[![CI](https://github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning/actions/workflows/ci.yml/badge.svg)](https://github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning/actions/workflows/codeql.yml/badge.svg)](https://github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning/badge)](https://scorecard.dev/viewer/?uri=github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning)
+[![fair-software.eu (2/5)](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-orange)](https://fair-software.eu)
+[![REUSE status](https://api.reuse.software/badge/github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning)](https://api.reuse.software/info/github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning)
+[![codecov](https://codecov.io/gh/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning/graph/badge.svg)](https://codecov.io/gh/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+<!-- ZENODO_DOI_BADGE -->
+<!-- SWHID_BADGE -->
+<!-- RRID_BADGE -->
+<!-- BIOTOOLS_BADGE -->
+<!-- OSF_BADGE -->
+<!-- OPENSSF_BEST_PRACTICES_BADGE -->
+<!-- READTHEDOCS_BADGE -->
+<!-- PREPRINT_OR_JOSS_BADGE -->
+<!-- STANDARDS_BADGES_END -->
+
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 ![p-hacking](https://img.shields.io/badge/Domain-p-hacking-blue) ![reproducibility](https://img.shields.io/badge/Domain-reproducibility-blue) ![p-curve analysis](https://img.shields.io/badge/Domain-p-curve%20analysis-blue) ![caliper test](https://img.shields.io/badge/Domain-caliper%20test-blue)
 

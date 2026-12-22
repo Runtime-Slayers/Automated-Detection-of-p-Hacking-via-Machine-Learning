@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "Automated-Detection-of-p-Hacking-via-Machine-Learning"
+SPDX-PackageSupplier = "Runtime-Slayers (https://github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning)"
+SPDX-PackageDownloadLocation = "https://github.com/Runtime-Slayers/Automated-Detection-of-p-Hacking-via-Machine-Learning"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Boddu Saran / Runtime-Slayers"
+SPDX-License-Identifier = "CC-BY-NC-ND-4.0"
